@@ -1,10 +1,10 @@
 PRAGMA foreign_keys = ON;
 
-INSERT INTO users (user_id, first_name, last_name, email, phone, organization, role) VALUES
-    (1, 'System', 'Administrator', 'admin@conference.local', '+1-222-0001', 'Conference Main', 'ADMIN'),
-    (2, 'Credo', 'Dotse', 'credo.dotse@example.com', '+1-222-0102', 'Vanier', 'PARTICIPANT'),
-    (3, 'John Benedict', 'Castrvoerde', 'john.castroverde@example.com', '+1-222-0101', 'Vanier', 'PARTICIPANT'),
-    (4, 'Giuliano', 'Di Fulvio', 'giuliano.difulvio@example.com', '+1-555-0103', 'Vanier', 'PARTICIPANT');
+INSERT INTO users (user_id, first_name, last_name, age, email, phone, organization, role) VALUES
+    (1, 'System', 'Administrator', 1, 'admin@conference.local', '+1-222-0001', 'Conference Main', 'ADMIN'),
+    (2, 'Credo', 'Dotse', 18, 'credo.dotse@example.com', '+1-222-0102', 'Vanier', 'PARTICIPANT'),
+    (3, 'John Benedict', 'Castrvoerde', 18, 'john.castroverde@example.com', '+1-222-0101', 'Vanier', 'PARTICIPANT'),
+    (4, 'Giuliano', 'Di Fulvio', 18, 'giuliano.difulvio@example.com', '+1-555-0103', 'Vanier', 'PARTICIPANT');
 
 INSERT INTO credentials (user_id, username, password) VALUES
     (1, 'admin', 'admin123'),

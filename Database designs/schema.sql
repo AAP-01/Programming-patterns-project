@@ -1,10 +1,11 @@
 PRAGMA foreign_keys = ON;
 
 -- Every available user will be in this table
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
+    age INTEGER CHECK (age > 0),
     email TEXT NOT NULL UNIQUE,
     phone TEXT,
     organization TEXT,
@@ -13,7 +14,7 @@ CREATE TABLE users (
 );
 
 -- Set of credentials a user will use when logging in
-CREATE TABLE credentials (
+CREATE TABLE IF NOT EXISTS credentials (
     user_id INTEGER PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
@@ -21,7 +22,7 @@ CREATE TABLE credentials (
 );
 
 -- Every available conference will be in this table
-CREATE TABLE conferences (
+CREATE TABLE IF NOT EXISTS conferences (
     conference_id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
     description TEXT NOT NULL,
@@ -38,7 +39,7 @@ CREATE TABLE conferences (
 );
 
 -- A registration is created when a user enters a conference
-CREATE TABLE registrations (
+CREATE TABLE IF NOT EXISTS registrations (
     registration_id INTEGER PRIMARY KEY AUTOINCREMENT,
     conference_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
@@ -55,8 +56,8 @@ CREATE TABLE registrations (
 );
 
 
-CREATE INDEX idx_registrations_conference_status
+CREATE INDEX IF NOT EXISTS idx_registrations_conference_status
     ON registrations (conference_id, status);
 
-CREATE INDEX idx_registrations_user
+CREATE INDEX IF NOT EXISTS idx_registrations_user
     ON registrations (user_id);
