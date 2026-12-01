@@ -3,6 +3,7 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.text.*?>
 
 <VBox fx:id="signUpParent" alignment="CENTER" prefHeight="1080.0" prefWidth="1920.0" styleClass="background" stylesheets="@log-in-and-sign-up.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
@@ -85,5 +86,6 @@
             <Font size="20.0" />
          </font>
       </Label>
+      <ComboBox fx:id="languageComboBox" onAction="#onLanguageChange" prefWidth="200.0" />
    </children>
 </VBox>
