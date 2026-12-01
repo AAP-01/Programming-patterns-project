@@ -10,6 +10,7 @@ vanier\conference_management_system\model\User.class
 vanier\conference_management_system\Controller.class
 vanier\conference_management_system\dao\CredentialDao.class
 vanier\conference_management_system\database\Database.class
+vanier\conference_management_system\I18n.class
 vanier\conference_management_system\Application.class
 vanier\conference_management_system\dao\RegistrationDao.class
 vanier\conference_management_system\model\ConferenceStatus.class

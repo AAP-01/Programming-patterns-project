@@ -19,7 +19,7 @@
               <children>
             <StackPane>
                <children>
-                        <Label alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefWidth="400.0" styleClass="title-label" text="Profile" textAlignment="CENTER">
+                        <Label alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefWidth="400.0" styleClass="title-label" text="%profile.title" textAlignment="CENTER">
                             <font>
                                 <Font name="System Bold" size="30.0" />
                             </font>
@@ -39,7 +39,7 @@
                <children>
                   <HBox alignment="CENTER" prefHeight="0.0" prefWidth="1529.0">
                      <children>
-                        <Label prefWidth="200.0" text="First name">
+                        <Label prefWidth="200.0" text="%common.firstName">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -55,7 +55,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="0.0" prefWidth="1529.0">
                      <children>
-                        <Label prefWidth="200.0" text="Last name">
+                        <Label prefWidth="200.0" text="%common.lastName">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -71,7 +71,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="0.0" prefWidth="1529.0">
                      <children>
-                        <Label prefWidth="200.0" text="Email">
+                        <Label prefWidth="200.0" text="%common.email">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -87,7 +87,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="5.0" prefWidth="1529.0">
                      <children>
-                        <Label prefWidth="200.0" text="Age">
+                        <Label prefWidth="200.0" text="%common.age">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -98,7 +98,7 @@
                         <Insets bottom="20.0" />
                      </VBox.margin>
                   </HBox>
-                  <Button fx:id="saveChangesButton" mnemonicParsing="false" onAction="#onSaveChangesButtonClick" text="Save Changes">
+                  <Button fx:id="saveChangesButton" mnemonicParsing="false" onAction="#onSaveChangesButtonClick" text="%common.saveChanges">
                      <font>
                         <Font size="20.0" />
                      </font>

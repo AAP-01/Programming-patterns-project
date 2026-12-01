@@ -9,7 +9,7 @@ import java.io.IOException;
 public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("log-in.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("log-in.fxml"), I18n.getBundle());
         Scene scene = new Scene(fxmlLoader.load(), 1920, 1080);
         stage.setTitle("ConCentral");
         stage.setScene(scene);

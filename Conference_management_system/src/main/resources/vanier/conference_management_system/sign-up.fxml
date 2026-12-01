@@ -20,56 +20,56 @@
       </Label>
       <VBox alignment="CENTER" maxWidth="-Infinity" prefHeight="200.0" prefWidth="500.0" styleClass="information-vbox">
          <children>
-            <Label text="Sign up">
+            <Label text="%signup.title">
                <font>
                   <Font name="System Bold" size="30.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="50.0" top="10.0" />
                </VBox.margin></Label>
-            <TextField fx:id="firstNameSignUpFieldText" promptText="First name">
+            <TextField fx:id="firstNameSignUpFieldText" promptText="%common.firstName">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="lastNameSignUpFieldText" promptText="Last name">
+            <TextField fx:id="lastNameSignUpFieldText" promptText="%common.lastName">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="ageSignUpFieldText" promptText="Age">
+            <TextField fx:id="ageSignUpFieldText" promptText="%common.age">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="emailSignUpFieldText" promptText="Email">
+            <TextField fx:id="emailSignUpFieldText" promptText="%common.email">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="passwordSignUpFieldText" promptText="Password">
+            <TextField fx:id="passwordSignUpFieldText" promptText="%common.password">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#onSignUpButtonClick" text="Create account">
+            <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#onSignUpButtonClick" text="%signup.button">
                <VBox.margin>
                   <Insets bottom="20.0" />
                </VBox.margin>
                <font>
                   <Font size="20.0" />
                </font></Button>
-            <Hyperlink fx:id="logInHyperlink" onAction="#onLogInHyperlinkClick" text="Have an account?">
+            <Hyperlink fx:id="logInHyperlink" onAction="#onLogInHyperlinkClick" text="%signup.haveAccount">
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
@@ -80,7 +80,7 @@
          <VBox.margin>
             <Insets bottom="50.0" />
          </VBox.margin></VBox>
-      <Label fx:id="errorLabel" prefHeight="68.0" prefWidth="400.0" text="Something went wrong. Please make sure all the information is correct." textAlignment="CENTER" visible="false" wrapText="true">
+      <Label fx:id="errorLabel" prefHeight="68.0" prefWidth="400.0" text="%signup.error" textAlignment="CENTER" visible="false" wrapText="true">
          <font>
             <Font size="20.0" />
          </font>

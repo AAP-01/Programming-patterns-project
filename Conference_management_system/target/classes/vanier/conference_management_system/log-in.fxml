@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -23,35 +24,35 @@
       </Label>
       <VBox alignment="CENTER" maxWidth="500.0" prefHeight="327.0" prefWidth="500.0" styleClass="information-vbox">
          <children>
-            <Label text="Sign in">
+            <Label text="%login.title">
                <font>
                   <Font name="System Bold" size="30.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="50.0" top="10.0" />
                </VBox.margin></Label>
-            <TextField fx:id="emailLogInTextField" promptText="Email">
+            <TextField fx:id="emailLogInTextField" promptText="%common.email">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="passwordLogInFieldText" promptText="Password">
+            <TextField fx:id="passwordLogInFieldText" promptText="%common.password">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <Button fx:id="logInButton" mnemonicParsing="false" onAction="#onLogInButtonClick" text="Log in">
+            <Button fx:id="logInButton" mnemonicParsing="false" onAction="#onLogInButtonClick" text="%login.button">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" />
                </VBox.margin></Button>
-            <Hyperlink fx:id="signUpHyperlink" onAction="#onSignUpHyperlinkClick" text="Don't have an account?">
+            <Hyperlink fx:id="signUpHyperlink" onAction="#onSignUpHyperlinkClick" text="%login.noAccount">
                <font>
                   <Font size="20.0" />
                </font>
@@ -63,7 +64,7 @@
             <Insets bottom="50.0" />
          </VBox.margin>
       </VBox>
-      <Label fx:id="errorLabel" alignment="TOP_LEFT" prefHeight="62.0" prefWidth="400.0" text="Account doesn't exist. Please make sure the email and password are correct." textAlignment="CENTER" visible="false" wrapText="true">
+      <Label fx:id="errorLabel" alignment="TOP_LEFT" prefHeight="62.0" prefWidth="400.0" text="%login.error" textAlignment="CENTER" visible="false" wrapText="true">
          <VBox.margin>
             <Insets />
          </VBox.margin>
@@ -71,5 +72,6 @@
             <Font size="20.0" />
          </font>
       </Label>
+      <ComboBox fx:id="languageComboBox" onAction="#onLanguageChange" prefWidth="200.0" />
    </children>
 </VBox>
