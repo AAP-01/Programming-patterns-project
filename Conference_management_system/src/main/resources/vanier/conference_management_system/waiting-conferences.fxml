@@ -33,7 +33,7 @@
                         <Insets top="50.0" />
                      </StackPane.margin>
                         </Label>
-                  <Button fx:id="cancelRegistrationButton" mnemonicParsing="false" styleClass="cancel-registration-button" text="%conf.cancel" textFill="RED" StackPane.alignment="TOP_RIGHT">
+                  <Button fx:id="cancelRegistrationButton" mnemonicParsing="false" onAction="#onCancelWaitingRegistrationButtonClick" styleClass="cancel-registration-button" text="%conf.cancel" textFill="RED" StackPane.alignment="TOP_RIGHT">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -57,10 +57,10 @@
                <children>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <TableView minHeight="150.0" minWidth="150.0" prefHeight="500.0" prefWidth="500.0" styleClass="conferences-table">
+                        <TableView fx:id="waitingConferencesTableView" minHeight="150.0" minWidth="150.0" prefHeight="500.0" prefWidth="500.0" styleClass="conferences-table">
                           <columns>
-                            <TableColumn prefWidth="75.0" text="%common.name" />
-                            <TableColumn prefWidth="75.0" text="%common.description" />
+                            <TableColumn fx:id="waitingTitleColumn" prefWidth="75.0" text="%common.name" />
+                            <TableColumn fx:id="waitingDescriptionColumn" prefWidth="75.0" text="%common.description" />
                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

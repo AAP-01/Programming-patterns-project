@@ -11,4 +11,5 @@ module vanier.conference_management_system {
     exports vanier.conference_management_system.database;
     exports vanier.conference_management_system.model;
     exports vanier.conference_management_system.dao;
+    exports vanier.conference_management_system.service;
 }

@@ -20,13 +20,13 @@ public class UserDao {
 
     private static final Logger LOGGER = Logger.getLogger(UserDao.class.getName());
 
-    private static final String INSERT = "INSERT INTO users (first_name, last_name, email, phone, organization, role) VALUES (?, ?, ?, ?, ?, ?)";
+    private static final String INSERT = "INSERT INTO users (first_name, last_name, email, phone, organization, age, role) VALUES (?, ?, ?, ?, ?, ?, ?)";
     private static final String SELECT_BY_ID = "SELECT * FROM users WHERE user_id = ?";
     private static final String SELECT_BY_EMAIL = "SELECT * FROM users WHERE email = ?";
     private static final String SELECT_ALL = "SELECT * FROM users ORDER BY user_id";
-    private static final String UPDATE = "UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ?, organization = ?, role = ? WHERE user_id = ?";
+    private static final String UPDATE = "UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ?, organization = ?, age = ?, role = ? WHERE user_id = ?";
     private static final String DELETE = "DELETE FROM users WHERE user_id = ?";
-    private static final String INSERT_CREDENTIAL = "INSERT INTO credentials (user_id, username, password) VALUES (?, ?, ?)";
+    private static final String INSERT_CREDENTIAL = "INSERT INTO credentials (user_id, username, password_hash) VALUES (?, ?, ?)";
 
     public User create(User user) {
         try (Connection connection = Database.getConnection()) {
@@ -38,7 +38,7 @@ public class UserDao {
         }
     }
 
-    public User createWithCredentials(User user, String username, String password) {
+    public User createWithCredentials(User user, String username, String passwordHash) {
         try (Connection connection = Database.getConnection()) {
             connection.setAutoCommit(false);
             try {
@@ -46,7 +46,7 @@ public class UserDao {
                 try (PreparedStatement ps = connection.prepareStatement(INSERT_CREDENTIAL)) {
                     ps.setInt(1, user.getUserId());
                     ps.setString(2, username);
-                    ps.setString(3, password);
+                    ps.setString(3, passwordHash);
                     ps.executeUpdate();
                 }
                 connection.commit();
@@ -110,8 +110,9 @@ public class UserDao {
             ps.setString(3, user.getEmail());
             ps.setString(4, user.getPhone());
             ps.setString(5, user.getOrganization());
-            ps.setString(6, user.getRole().name());
-            ps.setInt(7, user.getUserId());
+            ps.setInt(6, user.getAge());
+            ps.setString(7, user.getRole().name());
+            ps.setInt(8, user.getUserId());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Could not update user " + user.getUserId(), e);
@@ -137,7 +138,8 @@ public class UserDao {
             ps.setString(3, user.getEmail());
             ps.setString(4, user.getPhone());
             ps.setString(5, user.getOrganization());
-            ps.setString(6, user.getRole().name());
+            ps.setInt(6, user.getAge());
+            ps.setString(7, user.getRole().name());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -155,6 +157,7 @@ public class UserDao {
         user.setEmail(rs.getString("email"));
         user.setPhone(rs.getString("phone"));
         user.setOrganization(rs.getString("organization"));
+        user.setAge(rs.getInt("age"));
         user.setRole(Role.valueOf(rs.getString("role")));
         user.setCreatedAt(rs.getString("created_at"));
         return user;

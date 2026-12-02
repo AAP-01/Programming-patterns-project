@@ -56,13 +56,13 @@
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="passwordSignUpFieldText" promptText="%common.password">
+            <PasswordField fx:id="passwordSignUpFieldText" promptText="%common.password">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
-               </VBox.margin></TextField>
+               </VBox.margin></PasswordField>
             <Button fx:id="signUpButton" mnemonicParsing="false" onAction="#onSignUpButtonClick" text="%signup.button">
                <VBox.margin>
                   <Insets bottom="20.0" />

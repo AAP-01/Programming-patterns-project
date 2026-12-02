@@ -20,11 +20,11 @@ import java.util.logging.Logger;
 public class ConferenceDao {
 
     private static final Logger LOGGER = Logger.getLogger(ConferenceDao.class.getName());
-    private static final String INSERT = "INSERT INTO conferences (title, description, venue, start_date, end_date, " + "registration_open_date, registration_close_date, capacity, status) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    private static final String INSERT = "INSERT INTO conferences (title, description, venue, start_date, start_time, end_date, end_time, " + "registration_open_date, registration_close_date, capacity, status) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     private static final String SELECT_BY_ID = "SELECT * FROM conferences WHERE conference_id = ?";
     private static final String SELECT_ALL = "SELECT * FROM conferences ORDER BY start_date";
     private static final String SELECT_BY_STATUS = "SELECT * FROM conferences WHERE status = ? ORDER BY start_date";
-    private static final String UPDATE = "UPDATE conferences SET title = ?, description = ?, venue = ?, start_date = ?, end_date = ?, " + " registration_open_date = ?, registration_close_date = ?, capacity = ?, status = ? " + "WHERE conference_id = ?";
+    private static final String UPDATE = "UPDATE conferences SET title = ?, description = ?, venue = ?, start_date = ?, start_time = ?, end_date = ?, end_time = ?, " + " registration_open_date = ?, registration_close_date = ?, capacity = ?, status = ? " + "WHERE conference_id = ?";
     private static final String UPDATE_STATUS = "UPDATE conferences SET status = ? WHERE conference_id = ?";
     private static final String DELETE = "DELETE FROM conferences WHERE conference_id = ?";
 
@@ -94,7 +94,7 @@ public class ConferenceDao {
         try (Connection connection = Database.getConnection();
              PreparedStatement ps = connection.prepareStatement(UPDATE)) {
             setFields(ps, conference);
-            ps.setInt(10, conference.getConferenceId());
+            ps.setInt(12, conference.getConferenceId());
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Could not update conference " + conference.getConferenceId(), e);
@@ -130,11 +130,13 @@ public class ConferenceDao {
         ps.setString(2, c.getDescription());
         ps.setString(3, c.getVenue());
         ps.setString(4, c.getStartDate().toString());
-        ps.setString(5, c.getEndDate().toString());
-        ps.setString(6, c.getRegistrationOpenDate().toString());
-        ps.setString(7, c.getRegistrationCloseDate().toString());
-        ps.setInt(8, c.getCapacity());
-        ps.setString(9, c.getStatus().name());
+        ps.setString(5, c.getStartTime().toString());
+        ps.setString(6, c.getEndDate().toString());
+        ps.setString(7, c.getEndTime().toString());
+        ps.setString(8, c.getRegistrationOpenDate().toString());
+        ps.setString(9, c.getRegistrationCloseDate().toString());
+        ps.setInt(10, c.getCapacity());
+        ps.setString(11, c.getStatus().name());
     }
 
     private Conference mapRow(ResultSet rs) throws SQLException {
@@ -144,7 +146,9 @@ public class ConferenceDao {
         c.setDescription(rs.getString("description"));
         c.setVenue(rs.getString("venue"));
         c.setStartDate(LocalDate.parse(rs.getString("start_date")));
+        c.setStartTime(java.time.LocalTime.parse(rs.getString("start_time")));
         c.setEndDate(LocalDate.parse(rs.getString("end_date")));
+        c.setEndTime(java.time.LocalTime.parse(rs.getString("end_time")));
         c.setRegistrationOpenDate(LocalDate.parse(rs.getString("registration_open_date")));
         c.setRegistrationCloseDate(LocalDate.parse(rs.getString("registration_close_date")));
         c.setCapacity(rs.getInt("capacity"));

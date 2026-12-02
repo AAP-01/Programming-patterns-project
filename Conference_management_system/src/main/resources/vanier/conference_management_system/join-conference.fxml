@@ -33,7 +33,7 @@
                         <Insets top="50.0" />
                      </StackPane.margin>
                         </Label>
-                  <Button fx:id="joinConferenceButton" mnemonicParsing="false" styleClass="join-conference-button" text="%conf.join" textFill="WHITE" StackPane.alignment="TOP_RIGHT">
+                  <Button fx:id="joinConferenceButton" mnemonicParsing="false" onAction="#onRegisterForConferenceClick" styleClass="join-conference-button" text="%conf.join" textFill="WHITE" StackPane.alignment="TOP_RIGHT">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -46,6 +46,11 @@
                   <Insets bottom="100.0" />
                </VBox.margin>
             </StackPane>
+            <Label fx:id="messageLabel" text="" wrapText="true">
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
             <GridPane VBox.vgrow="ALWAYS">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -57,10 +62,10 @@
                <children>
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <TableView minHeight="150.0" minWidth="150.0" prefHeight="500.0" prefWidth="500.0" styleClass="conferences-table">
+                        <TableView fx:id="availableConferencesTableView" minHeight="150.0" minWidth="150.0" prefHeight="500.0" prefWidth="500.0" styleClass="conferences-table">
                           <columns>
-                            <TableColumn prefWidth="75.0" text="%common.name" />
-                            <TableColumn prefWidth="75.0" text="%common.description" />
+                            <TableColumn fx:id="availableTitleColumn" prefWidth="75.0" text="%common.name" />
+                            <TableColumn fx:id="availableDescriptionColumn" prefWidth="75.0" text="%common.description" />
                           </columns>
                            <VBox.margin>
                               <Insets left="50.0" right="50.0" />

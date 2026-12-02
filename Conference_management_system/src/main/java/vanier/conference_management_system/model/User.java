@@ -8,6 +8,7 @@ public class User {
     private String email;
     private String phone;
     private String organization;
+    private int age;
     private Role role;
     private String createdAt;
 
@@ -16,11 +17,17 @@ public class User {
 
     public User(String firstName, String lastName, String email, String phone,
                 String organization, Role role) {
+        this(firstName, lastName, email, phone, organization, 18, role);
+    }
+
+    public User(String firstName, String lastName, String email, String phone,
+                String organization, int age, Role role) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.phone = phone;
         this.organization = organization;
+        this.age = age;
         this.role = role;
     }
 
@@ -41,6 +48,9 @@ public class User {
 
     public String getOrganization() { return organization; }
     public void setOrganization(String organization) { this.organization = organization; }
+
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
 
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }

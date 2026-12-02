@@ -15,6 +15,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.IntPredicate;
 
 public class RegistrationDao {
 
@@ -51,6 +52,13 @@ public class RegistrationDao {
 
     public List<Registration> findByUser(int userId) {
         return query("SELECT " + COLUMNS + " FROM registrations WHERE user_id = ? ORDER BY registration_id", userId);
+    }
+
+    public Optional<Registration> findByConferenceAndUser(int conferenceId, int userId) {
+        List<Registration> registrations = query("SELECT " + COLUMNS
+                + " FROM registrations WHERE conference_id = ? AND user_id = ?",
+                conferenceId, userId);
+        return registrations.stream().findFirst();
     }
 
     public List<Registration> findWaitingList(int conferenceId) {
@@ -145,6 +153,117 @@ public class RegistrationDao {
             }
         } catch (SQLException e) {
             throw new DataAccessException("Could not register user " + userId, e);
+        }
+    }
+
+    public Optional<Registration> cancelAndPromote(int registrationId, IntPredicate canPromote) {
+        try (Connection c = Database.getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                Registration cancelled = findById(c, registrationId)
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "Registration " + registrationId + " does not exist."));
+                if (cancelled.getStatus() == RegistrationStatus.CANCELLED) {
+                    throw new IllegalStateException("This registration has already been cancelled.");
+                }
+
+                try (PreparedStatement ps = c.prepareStatement(
+                        "UPDATE registrations SET status = 'CANCELLED', waiting_position = NULL "
+                                + "WHERE registration_id = ?")) {
+                    ps.setInt(1, registrationId);
+                    ps.executeUpdate();
+                }
+
+                Optional<Registration> promoted = Optional.empty();
+                if (cancelled.getStatus() == RegistrationStatus.CONFIRMED) {
+                    int capacity;
+                    String conferenceStatus;
+                    try (PreparedStatement ps = c.prepareStatement(
+                            "SELECT capacity, status FROM conferences WHERE conference_id = ?")) {
+                        ps.setInt(1, cancelled.getConferenceId());
+                        try (ResultSet rs = ps.executeQuery()) {
+                            if (!rs.next()) {
+                                throw new IllegalStateException("Conference no longer exists.");
+                            }
+                            capacity = rs.getInt("capacity");
+                            conferenceStatus = rs.getString("status");
+                        }
+                    }
+
+                    int confirmed = countConfirmed(c, cancelled.getConferenceId());
+                    boolean canFillSeat = "OPEN".equals(conferenceStatus)
+                            || "FULL".equals(conferenceStatus);
+                    if ("FULL".equals(conferenceStatus) && confirmed < capacity) {
+                        updateConferenceStatus(c, cancelled.getConferenceId(), ConferenceStatus.OPEN);
+                    }
+
+                    if (canFillSeat && confirmed < capacity) {
+                        for (Registration waiting : findWaitingList(c, cancelled.getConferenceId())) {
+                            if (canPromote.test(waiting.getUserId())) {
+                                try (PreparedStatement ps = c.prepareStatement(
+                                        "UPDATE registrations SET status = 'CONFIRMED', waiting_position = NULL "
+                                                + "WHERE registration_id = ?")) {
+                                    ps.setInt(1, waiting.getRegistrationId());
+                                    ps.executeUpdate();
+                                }
+                                waiting.setStatus(RegistrationStatus.CONFIRMED);
+                                waiting.setWaitingPosition(null);
+                                promoted = Optional.of(waiting);
+                                if (confirmed + 1 >= capacity) {
+                                    updateConferenceStatus(c, cancelled.getConferenceId(), ConferenceStatus.FULL);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                c.commit();
+                return promoted;
+            } catch (SQLException | RuntimeException e) {
+                c.rollback();
+                if (e instanceof SQLException se) {
+                    throw new DataAccessException("Could not cancel registration " + registrationId, se);
+                }
+                throw (RuntimeException) e;
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Could not cancel registration " + registrationId, e);
+        }
+    }
+
+    private Optional<Registration> findById(Connection c, int id) throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement(
+                "SELECT " + COLUMNS + " FROM registrations WHERE registration_id = ?")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(map(rs)) : Optional.empty();
+            }
+        }
+    }
+
+    private List<Registration> findWaitingList(Connection c, int conferenceId) throws SQLException {
+        List<Registration> waiting = new ArrayList<>();
+        try (PreparedStatement ps = c.prepareStatement(
+                "SELECT " + COLUMNS + " FROM registrations "
+                        + "WHERE conference_id = ? AND status = 'WAITLISTED' ORDER BY waiting_position")) {
+            ps.setInt(1, conferenceId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    waiting.add(map(rs));
+                }
+            }
+        }
+        return waiting;
+    }
+
+    private void updateConferenceStatus(Connection c, int conferenceId, ConferenceStatus status)
+            throws SQLException {
+        try (PreparedStatement ps = c.prepareStatement(
+                "UPDATE conferences SET status = ? WHERE conference_id = ?")) {
+            ps.setString(1, status.name());
+            ps.setInt(2, conferenceId);
+            ps.executeUpdate();
         }
     }
 

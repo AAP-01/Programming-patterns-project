@@ -1,6 +1,7 @@
 package vanier.conference_management_system.model;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class Conference {
 
@@ -10,6 +11,8 @@ public class Conference {
     private String venue;
     private LocalDate startDate;
     private LocalDate endDate;
+    private LocalTime startTime = LocalTime.of(9, 0);
+    private LocalTime endTime = LocalTime.of(17, 0);
     private LocalDate registrationOpenDate;
     private LocalDate registrationCloseDate;
     private int capacity;
@@ -34,6 +37,17 @@ public class Conference {
         this.status = status;
     }
 
+    public Conference(String title, String description, String venue,
+                      LocalDate startDate, LocalTime startTime,
+                      LocalDate endDate, LocalTime endTime,
+                      LocalDate registrationOpenDate, LocalDate registrationCloseDate,
+                      int capacity, ConferenceStatus status) {
+        this(title, description, venue, startDate, endDate, registrationOpenDate,
+                registrationCloseDate, capacity, status);
+        this.startTime = startTime;
+        this.endTime = endTime;
+    }
+
     public int getConferenceId() { return conferenceId; }
     public void setConferenceId(int conferenceId) { this.conferenceId = conferenceId; }
 
@@ -51,6 +65,12 @@ public class Conference {
 
     public LocalDate getEndDate() { return endDate; }
     public void setEndDate(LocalDate endDate) { this.endDate = endDate; }
+
+    public LocalTime getStartTime() { return startTime; }
+    public void setStartTime(LocalTime startTime) { this.startTime = startTime; }
+
+    public LocalTime getEndTime() { return endTime; }
+    public void setEndTime(LocalTime endTime) { this.endTime = endTime; }
 
     public LocalDate getRegistrationOpenDate() { return registrationOpenDate; }
     public void setRegistrationOpenDate(LocalDate registrationOpenDate) { this.registrationOpenDate = registrationOpenDate; }

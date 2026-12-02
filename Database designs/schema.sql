@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT NOT NULL UNIQUE,
     phone TEXT,
     organization TEXT,
+    age INTEGER NOT NULL CHECK (age > 0),
     role TEXT NOT NULL CHECK (role IN ('ADMIN', 'PARTICIPANT')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -17,7 +18,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS credentials (
     user_id INTEGER PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE   -- The user the credentials belong to
 );
 
@@ -28,13 +29,16 @@ CREATE TABLE IF NOT EXISTS conferences (
     description TEXT NOT NULL,
     venue TEXT NOT NULL,
     start_date TEXT NOT NULL,
+    start_time TEXT NOT NULL DEFAULT '09:00',
     end_date TEXT NOT NULL,
+    end_time TEXT NOT NULL DEFAULT '17:00',
     registration_open_date TEXT NOT NULL,
     registration_close_date TEXT NOT NULL,
     capacity INTEGER NOT NULL CHECK (capacity > 0),
     status TEXT NOT NULL CHECK (status IN ('DRAFT', 'OPEN', 'FULL', 'CLOSED', 'CANCELLED')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (date(start_date) <= date(end_date)),
+    CHECK (date(start_date) < date(end_date) OR time(start_time) < time(end_time)),
     CHECK (date(registration_open_date) <= date(registration_close_date))
 );
 
@@ -47,6 +51,7 @@ CREATE TABLE IF NOT EXISTS registrations (
     waiting_position INTEGER,
     registered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (conference_id, user_id),
+    UNIQUE (conference_id, waiting_position),
     FOREIGN KEY (conference_id) REFERENCES conferences(conference_id) ON DELETE CASCADE,    -- The conference the registration is for
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,  -- The user who registered
     CHECK (

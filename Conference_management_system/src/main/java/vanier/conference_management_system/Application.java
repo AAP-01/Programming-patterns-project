@@ -3,12 +3,14 @@ package vanier.conference_management_system;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import vanier.conference_management_system.database.Database;
 
 import java.io.IOException;
 
 public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {
+        Database.initialize();
         FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("log-in.fxml"), I18n.getBundle());
         Scene scene = new Scene(fxmlLoader.load(), 1920, 1080);
         stage.setTitle("ConCentral");
