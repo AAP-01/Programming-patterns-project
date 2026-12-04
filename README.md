@@ -66,6 +66,17 @@ For a new database, use the seeded admin account:
 
 Sign in with the email address, not the username. If you've already run the app before, your database may have different accounts.
 
+## Pre-Defined Users Created
+
+- Email: `credo.dotse@example.com`
+- Password: `credo123`
+
+- Email: `john.castroverde@example.com`
+- Password: `john1234`
+
+- Email: `giuliano.difulvio@example.com`
+- Password: `giuliano123`
+
 ## Database and reset
 
 The app creates `conference.db` in its working directory and sets up the tables automatically. When you use the run command above, the file should be at `Conference_management_system\conference.db`. A new database is filled with sample data.
