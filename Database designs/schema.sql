@@ -5,7 +5,6 @@ CREATE TABLE IF NOT EXISTS users (
     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
-    age INTEGER CHECK (age > 0),
     email TEXT NOT NULL UNIQUE,
     phone TEXT,
     organization TEXT,

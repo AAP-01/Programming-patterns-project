@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -11,212 +12,82 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="0.0" minWidth="0.0" prefHeight="1080.0" prefWidth="1920.0" styleClass="background" stylesheets="@dashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" styleClass="background"
+            stylesheets="@dashboard.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="vanier.conference_management_system.Controller">
     <left>
-        <fx:include source="side-bar.fxml" />
+        <fx:include source="side-bar.fxml"/>
     </left>
-   <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-            <StackPane prefWidth="200.0">
-               <children>
-                        <Label alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefWidth="400.0" styleClass="title-label" text="%sidebar.manage" textAlignment="CENTER">
-                            <font>
-                                <Font name="System Bold" size="30.0" />
-                            </font>
-                            <padding>
-                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                            </padding>
-                     <StackPane.margin>
-                        <Insets top="50.0" />
-                     </StackPane.margin>
-                        </Label>
-                  <Button fx:id="deleteConferenceButton" mnemonicParsing="false" styleClass="delete-conference-button" text="%conf.delete" textFill="RED" StackPane.alignment="TOP_RIGHT">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                     <StackPane.margin>
-                        <Insets right="200.0" top="20.0" />
-                     </StackPane.margin>
-                  </Button>
-                  <Button fx:id="saveChangesButton" mnemonicParsing="false" styleClass="save-changes-button" text="%common.saveChanges" textFill="WHITE" StackPane.alignment="TOP_RIGHT">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                     <StackPane.margin>
-                        <Insets right="30.0" top="20.0" />
-                     </StackPane.margin>
-                  </Button>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="100.0" />
-               </VBox.margin>
-            </StackPane>
-            <GridPane VBox.vgrow="ALWAYS">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
-                     <children>
-                        <TableView minHeight="150.0" minWidth="150.0" prefHeight="500.0" prefWidth="500.0" styleClass="conferences-table">
-                          <columns>
-                            <TableColumn prefWidth="75.0" text="%common.name" />
-                            <TableColumn prefWidth="75.0" text="%common.description" />
-                          </columns>
-                           <columnResizePolicy>
-                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                           </columnResizePolicy>
-                           <VBox.margin>
-                              <Insets left="50.0" right="50.0" />
-                           </VBox.margin>
-                        </TableView>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.id">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="idTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" top="20.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.name">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="nameTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.capacity">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="capacityTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.available">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="availableCapacityTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.date">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="dateTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" />
-                           </VBox.margin>
-                        </HBox>
-                        <HBox alignment="CENTER_LEFT">
-                           <children>
-                              <Label prefWidth="200.0" text="%form.location">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </Label>
-                              <TextField fx:id="locationTextField" styleClass="conference-edit-text-box">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                              </TextField>
-                           </children>
-                           <VBox.margin>
-                              <Insets bottom="10.0" left="70.0" />
-                           </VBox.margin>
-                        </HBox>
-                     </children>
-                  </VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
-                     <children>
-                        <Label text="%common.description">
-                           <font>
-                              <Font name="System Bold" size="30.0" />
-                           </font>
-                        </Label>
-                        <TextField fx:id="descriptionTextField" styleClass="conference-edit-text-box">
-                           <VBox.margin>
-                              <Insets right="50.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="20.0" />
-                           </font>
-                        </TextField>
-                        <Label text="%common.about">
-                           <font>
-                              <Font name="System Bold" size="30.0" />
-                           </font>
-                        </Label>
-                        <TextArea fx:id="aboutTextArea" prefHeight="366.0" prefWidth="715.0" style="-fx-background-color: #0d0d26;" styleClass="conference-edit-text-box" wrapText="true">
-                           <VBox.margin>
-                              <Insets bottom="50.0" right="50.0" />
-                           </VBox.margin>
-                           <font>
-                              <Font size="20.0" />
-                           </font>
-                        </TextArea>
-                     </children>
-                  </VBox>
-               </children>
+    <center>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="24.0" left="32.0" right="32.0" top="24.0"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="14.0">
+                <Label text="%sidebar.manage" styleClass="title-label">
+                    <font>
+                        <Font name="System Bold" size="30.0"/>
+                    </font>
+                </Label>
+                <Button fx:id="reportsButton" text="%reports.title" onAction="#onOpenReportsClick"/>
+                <Button fx:id="createConferenceButton" text="%conf.create" onAction="#onCreateConferenceClick"/>
+                <Button fx:id="saveChangesButton" text="%common.saveChanges" onAction="#onSaveConferenceClick"/>
+                <Button fx:id="deleteConferenceButton" text="%conf.delete" onAction="#onDeleteConferenceClick"/>
+            </HBox>
+            <Label fx:id="manageMessageLabel" wrapText="true"/>
+            <TableView fx:id="adminConferencesTableView" prefHeight="280.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="adminTitleColumn" text="%common.name" prefWidth="220.0"/>
+                    <TableColumn fx:id="adminDescriptionColumn" text="%common.description" prefWidth="400.0"/>
+                    <TableColumn fx:id="adminStatusColumn" text="%form.status" prefWidth="120.0"/>
+                    <TableColumn fx:id="adminCapacityColumn" text="%form.capacity" prefWidth="120.0"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+            <GridPane hgap="12.0" vgap="8.0">
+                <children>
+                    <Label text="%form.name" GridPane.rowIndex="0"/>
+                    <TextField fx:id="conferenceTitleField" promptText="%common.name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="%form.location" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="conferenceVenueField" promptText="%form.location" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="%common.description" GridPane.rowIndex="1"/>
+                    <TextArea fx:id="conferenceDescriptionField" promptText="%common.description" prefRowCount="3"
+                              wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1"/>
+
+                    <Label text="%form.startDate" GridPane.rowIndex="2"/>
+                    <TextField fx:id="conferenceStartDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="%form.startTime" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <TextField fx:id="conferenceStartTimeField" promptText="HH:MM" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                    <Label text="%form.endDate" GridPane.rowIndex="3"/>
+                    <TextField fx:id="conferenceEndDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="%form.endTime" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                    <TextField fx:id="conferenceEndTimeField" promptText="HH:MM" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                    <Label text="%form.registrationOpen" GridPane.rowIndex="4"/>
+                    <TextField fx:id="registrationOpenDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="%form.registrationClose" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                    <TextField fx:id="registrationCloseDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+
+                    <Label text="%form.capacity" GridPane.rowIndex="5"/>
+                    <TextField fx:id="conferenceCapacityField" promptText="%form.capacity" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                    <Label text="%form.status" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
+                    <ComboBox fx:id="conferenceStatusComboBox" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+                </children>
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="15.0"/>
+                    <ColumnConstraints percentWidth="35.0"/>
+                    <ColumnConstraints percentWidth="15.0"/>
+                    <ColumnConstraints percentWidth="35.0"/>
+                </columnConstraints>
             </GridPane>
-         </children>
-      </VBox>
-   </center>
+        </VBox>
+    </center>
 </BorderPane>

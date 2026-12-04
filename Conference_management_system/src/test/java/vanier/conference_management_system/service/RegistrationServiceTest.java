@@ -97,6 +97,56 @@ class RegistrationServiceTest {
                 registrationDao.findById(nextWaiting.getRegistrationId()).orElseThrow().getStatus());
     }
 
+    @Test
+    void leavesConflictedWaitlistCandidateWaitingWhenNoOneCanBePromoted() {
+        LocalDate date = LocalDate.of(2030, 6, 1);
+        int conferenceId = createConference(date, LocalTime.of(9, 0), LocalTime.of(11, 0), 1);
+        int conflictingConference = createConference(date, LocalTime.of(10, 0), LocalTime.of(12, 0), 1);
+        int waitingUserId = createUser("still-waiting@example.com");
+        int confirmedUserId = createUser("leaving@example.com");
+        Registration confirmed = registrationService.register(confirmedUserId, conferenceId);
+        Registration waiting = registrationService.register(waitingUserId, conferenceId);
+        registrationService.register(waitingUserId, conflictingConference);
+
+        Optional<Registration> promoted = registrationService.cancel(
+                confirmed.getRegistrationId(), confirmedUserId);
+
+        assertTrue(promoted.isEmpty());
+        assertEquals(RegistrationStatus.WAITLISTED,
+                registrationDao.findById(waiting.getRegistrationId()).orElseThrow().getStatus());
+        assertEquals(ConferenceStatus.OPEN, conferenceDao.findById(conferenceId).orElseThrow().getStatus());
+    }
+
+    @Test
+    void canRegisterAgainAfterCancelling() {
+        int conferenceId = createConference(LocalDate.of(2030, 6, 1),
+                LocalTime.of(9, 0), LocalTime.of(11, 0), 2);
+        int userId = createUser("rejoin@example.com");
+        Registration first = registrationService.register(userId, conferenceId);
+
+        registrationService.cancel(first.getRegistrationId(), userId);
+        Registration second = registrationService.register(userId, conferenceId);
+
+        assertNotEquals(first.getRegistrationId(), second.getRegistrationId());
+        assertEquals(RegistrationStatus.CONFIRMED, second.getStatus());
+        assertEquals(second.getRegistrationId(), registrationDao
+                .findByConferenceAndUser(conferenceId, userId).orElseThrow().getRegistrationId());
+    }
+
+    @Test
+    void participantCanOnlyCancelTheirOwnRegistration() {
+        int conferenceId = createConference(LocalDate.of(2030, 6, 1),
+                LocalTime.of(9, 0), LocalTime.of(11, 0), 2);
+        int ownerId = createUser("owner@example.com");
+        int otherUserId = createUser("other@example.com");
+        Registration registration = registrationService.register(ownerId, conferenceId);
+
+        assertThrows(IllegalStateException.class,
+                () -> registrationService.cancel(registration.getRegistrationId(), otherUserId));
+        assertEquals(RegistrationStatus.CONFIRMED,
+                registrationDao.findById(registration.getRegistrationId()).orElseThrow().getStatus());
+    }
+
     private int createUser(String email) {
         return userDao.create(new User("Test", "User", email, null, null, Role.PARTICIPANT))
                 .getUserId();

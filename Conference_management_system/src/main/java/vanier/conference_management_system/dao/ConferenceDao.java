@@ -102,6 +102,51 @@ public class ConferenceDao {
         }
     }
 
+    public boolean updateSafely(Conference conference) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                int confirmed;
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM registrations "
+                                + "WHERE conference_id = ? AND status = 'CONFIRMED'")) {
+                    ps.setInt(1, conference.getConferenceId());
+                    try (ResultSet rs = ps.executeQuery()) {
+                        rs.next();
+                        confirmed = rs.getInt(1);
+                    }
+                }
+                if (conference.getCapacity() < confirmed) {
+                    throw new IllegalStateException(
+                            "Capacity cannot be lower than the number of confirmed participants.");
+                }
+                if (conference.getStatus() == ConferenceStatus.OPEN
+                        && confirmed == conference.getCapacity()) {
+                    conference.setStatus(ConferenceStatus.FULL);
+                } else if (conference.getStatus() == ConferenceStatus.FULL
+                        && confirmed < conference.getCapacity()) {
+                    conference.setStatus(ConferenceStatus.OPEN);
+                }
+                try (PreparedStatement ps = connection.prepareStatement(UPDATE)) {
+                    setFields(ps, conference);
+                    ps.setInt(12, conference.getConferenceId());
+                    boolean updated = ps.executeUpdate() == 1;
+                    connection.commit();
+                    return updated;
+                }
+            } catch (SQLException | RuntimeException e) {
+                connection.rollback();
+                if (e instanceof SQLException se) {
+                    throw new DataAccessException("Could not safely update conference", se);
+                }
+                throw (RuntimeException) e;
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Could not safely update conference " + conference.getConferenceId(), e);
+            throw new DataAccessException("Could not safely update conference", e);
+        }
+    }
+
     public boolean updateStatus(int conferenceId, ConferenceStatus status) {
         try (Connection connection = Database.getConnection();
              PreparedStatement ps = connection.prepareStatement(UPDATE_STATUS)) {
@@ -122,6 +167,41 @@ public class ConferenceDao {
         } catch (SQLException e) {
             LOGGER.log(Level.SEVERE, "Could not delete conference " + conferenceId, e);
             throw new DataAccessException("Could not delete conference", e);
+        }
+    }
+
+    public boolean deleteIfNoActiveRegistrations(int conferenceId) {
+        try (Connection connection = Database.getConnection()) {
+            connection.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM registrations WHERE conference_id = ? "
+                                + "AND status IN ('CONFIRMED', 'WAITLISTED')")) {
+                    ps.setInt(1, conferenceId);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        rs.next();
+                        if (rs.getInt(1) > 0) {
+                            throw new IllegalStateException(
+                                    "Cannot delete a conference with confirmed participants or a waiting list.");
+                        }
+                    }
+                }
+                try (PreparedStatement ps = connection.prepareStatement(DELETE)) {
+                    ps.setInt(1, conferenceId);
+                    boolean deleted = ps.executeUpdate() == 1;
+                    connection.commit();
+                    return deleted;
+                }
+            } catch (SQLException | RuntimeException e) {
+                connection.rollback();
+                if (e instanceof SQLException se) {
+                    throw new DataAccessException("Could not safely delete conference", se);
+                }
+                throw (RuntimeException) e;
+            }
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Could not safely delete conference " + conferenceId, e);
+            throw new DataAccessException("Could not safely delete conference", e);
         }
     }
 
