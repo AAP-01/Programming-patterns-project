@@ -67,13 +67,15 @@ For a new database, use the seeded admin account:
 Sign in with the email address, not the username. If you've already run the app before, your database may have different accounts.
 
 ## Pre-Defined Users Created
-
+**Credo**
 - Email: `credo.dotse@example.com`
 - Password: `credo123`
 
+**John**
 - Email: `john.castroverde@example.com`
 - Password: `john1234`
 
+**Giuliano**
 - Email: `giuliano.difulvio@example.com`
 - Password: `giuliano123`
 
