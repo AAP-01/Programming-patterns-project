@@ -27,12 +27,12 @@
     -fx-background-color: #000000;
 }
 
-.side-bar-button, .save-changes-button, .join-conference-button
+.side-bar-button, .save-changes-button, .join-conference-button, .manage-conference-button
 {
     -fx-background-color: transparent;
 }
 
-.side-bar-button:hover,  .save-changes-button:hover, .join-conference-button:hover
+.side-bar-button:hover,  .save-changes-button:hover, .join-conference-button:hover, .manage-conference-button:hover
 {
     -fx-background-color: #7c7c7c;
 }
@@ -79,4 +79,24 @@
 {
     -fx-background-color:  #1d1d53;
     -fx-text-fill: white;
+}
+
+/* Change language button */
+.change-language-button
+{
+    -fx-background-color:  #1d1d53;
+    -fx-font-size: 20px;
+}
+
+.change-language-button > .list-cell
+{
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+}
+
+.change-language-button .list-view .list-cell
+{
+    -fx-background-color:  #26268c;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
 }

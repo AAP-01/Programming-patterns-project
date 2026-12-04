@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox styleClass="side-bar" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
+<VBox styleClass="side-bar" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
    <children>
           <Label alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="147.0" prefWidth="384.0" styleClass="side-bar-label" text="ConCentral">
               <font>
@@ -59,23 +63,26 @@
                           <Insets bottom="10.0" left="20.0" />
                       </VBox.margin>
                   </Button>
-                  <ComboBox fx:id="languageComboBox" onAction="#onLanguageChange" prefWidth="200.0">
-                      <VBox.margin>
-                          <Insets bottom="10.0" left="20.0" />
-                      </VBox.margin>
-                  </ComboBox>
-                  <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" onAction="#onLogOutButtonClick" text="%sidebar.logout" textFill="RED">
-                      <font>
-                          <Font size="20.0" />
-                      </font>
-                      <VBox.margin>
-                          <Insets bottom="10.0" left="20.0" />
-                      </VBox.margin>
-               <styleClass>
-                  <String fx:value="log-out-button" />
-                  <String fx:value="side-bar-button" />
-               </styleClass>
-                  </Button>
+            <HBox>
+               <children>
+                        <Button fx:id="logOutButton" alignment="CENTER" mnemonicParsing="false" onAction="#onLogOutButtonClick" text="%sidebar.logout" textFill="RED">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                     <styleClass>
+                        <String fx:value="log-out-button" />
+                        <String fx:value="side-bar-button" />
+                     </styleClass>
+                     <HBox.margin>
+                        <Insets right="10.0" />
+                     </HBox.margin>
+                        </Button>
+                        <ComboBox fx:id="languageComboBox" onAction="#onLanguageChange" styleClass="change-language-button" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="20.0" />
+               </VBox.margin>
+            </HBox>
               </children>
           </VBox>
    </children>

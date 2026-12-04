@@ -12,81 +12,98 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="1080.0" prefWidth="1920.0" styleClass="background"
-            stylesheets="@dashboard.css"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="vanier.conference_management_system.Controller">
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" styleClass="background" stylesheets="@dashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
     <left>
-        <fx:include source="side-bar.fxml"/>
+        <fx:include source="side-bar.fxml" />
     </left>
     <center>
         <VBox spacing="12.0" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="24.0" left="32.0" right="32.0" top="24.0"/>
+                <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
             </padding>
             <HBox alignment="CENTER_LEFT" spacing="14.0">
-                <Label text="%sidebar.manage" styleClass="title-label">
+                <Label styleClass="title-label" text="%sidebar.manage">
                     <font>
-                        <Font name="System Bold" size="30.0"/>
+                        <Font name="System Bold" size="30.0" />
                     </font>
                 </Label>
-                <Button fx:id="reportsButton" text="%reports.title" onAction="#onOpenReportsClick"/>
-                <Button fx:id="createConferenceButton" text="%conf.create" onAction="#onCreateConferenceClick"/>
-                <Button fx:id="saveChangesButton" text="%common.saveChanges" onAction="#onSaveConferenceClick"/>
-                <Button fx:id="deleteConferenceButton" text="%conf.delete" onAction="#onDeleteConferenceClick"/>
+                <Button fx:id="reportsButton" onAction="#onOpenReportsClick" styleClass="manage-conference-button" text="%reports.title" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
+                <Button fx:id="createConferenceButton" onAction="#onCreateConferenceClick" styleClass="manage-conference-button" text="%conf.create" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
+                <Button fx:id="saveChangesButton" onAction="#onSaveConferenceClick" styleClass="manage-conference-button" text="%common.saveChanges" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
+                <Button fx:id="deleteConferenceButton" onAction="#onDeleteConferenceClick" styleClass="manage-conference-button" text="%conf.delete" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
             </HBox>
-            <Label fx:id="manageMessageLabel" wrapText="true"/>
-            <TableView fx:id="adminConferencesTableView" prefHeight="280.0" VBox.vgrow="ALWAYS">
+            <Label fx:id="manageMessageLabel" wrapText="true" />
+            <TableView fx:id="adminConferencesTableView" prefHeight="280.0" styleClass="conferences-table" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="adminTitleColumn" text="%common.name" prefWidth="220.0"/>
-                    <TableColumn fx:id="adminDescriptionColumn" text="%common.description" prefWidth="400.0"/>
-                    <TableColumn fx:id="adminStatusColumn" text="%form.status" prefWidth="120.0"/>
-                    <TableColumn fx:id="adminCapacityColumn" text="%form.capacity" prefWidth="120.0"/>
+                    <TableColumn fx:id="adminTitleColumn" prefWidth="220.0" text="%common.name" />
+                    <TableColumn fx:id="adminDescriptionColumn" prefWidth="400.0" text="%common.description" />
+                    <TableColumn fx:id="adminStatusColumn" prefWidth="120.0" text="%form.status" />
+                    <TableColumn fx:id="adminCapacityColumn" prefWidth="120.0" text="%form.capacity" />
                 </columns>
                 <columnResizePolicy>
-                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                 </columnResizePolicy>
             </TableView>
             <GridPane hgap="12.0" vgap="8.0">
                 <children>
-                    <Label text="%form.name" GridPane.rowIndex="0"/>
-                    <TextField fx:id="conferenceTitleField" promptText="%common.name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                    <Label text="%form.location" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
-                    <TextField fx:id="conferenceVenueField" promptText="%form.location" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                    <Label text="%form.name" GridPane.rowIndex="0" />
+                    <TextField fx:id="conferenceTitleField" promptText="%common.name" styleClass="conference-edit-text-box" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="%form.location" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="conferenceVenueField" promptText="%form.location" styleClass="conference-edit-text-box" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
-                    <Label text="%common.description" GridPane.rowIndex="1"/>
-                    <TextArea fx:id="conferenceDescriptionField" promptText="%common.description" prefRowCount="3"
-                              wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1"/>
+                    <Label text="%common.description" GridPane.rowIndex="1" />
+                    <TextArea fx:id="conferenceDescriptionField" prefRowCount="3" promptText="%common.description" styleClass="conference-edit-text-box" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
 
-                    <Label text="%form.startDate" GridPane.rowIndex="2"/>
-                    <TextField fx:id="conferenceStartDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                    <Label text="%form.startTime" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
-                    <TextField fx:id="conferenceStartTimeField" promptText="HH:MM" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                    <Label text="%form.startDate" GridPane.rowIndex="2" />
+                    <TextField fx:id="conferenceStartDateField" promptText="YYYY-MM-DD" styleClass="conference-edit-text-box" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="%form.startTime" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <TextField fx:id="conferenceStartTimeField" promptText="HH:MM" styleClass="conference-edit-text-box" GridPane.columnIndex="3" GridPane.rowIndex="2" />
 
-                    <Label text="%form.endDate" GridPane.rowIndex="3"/>
-                    <TextField fx:id="conferenceEndDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                    <Label text="%form.endTime" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
-                    <TextField fx:id="conferenceEndTimeField" promptText="HH:MM" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                    <Label text="%form.endDate" GridPane.rowIndex="3" />
+                    <TextField fx:id="conferenceEndDateField" promptText="YYYY-MM-DD" styleClass="conference-edit-text-box" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="%form.endTime" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                    <TextField fx:id="conferenceEndTimeField" promptText="HH:MM" styleClass="conference-edit-text-box" GridPane.columnIndex="3" GridPane.rowIndex="3" />
 
-                    <Label text="%form.registrationOpen" GridPane.rowIndex="4"/>
-                    <TextField fx:id="registrationOpenDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                    <Label text="%form.registrationClose" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
-                    <TextField fx:id="registrationCloseDateField" promptText="YYYY-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+                    <Label text="%form.registrationOpen" GridPane.rowIndex="4" />
+                    <TextField fx:id="registrationOpenDateField" promptText="YYYY-MM-DD" styleClass="conference-edit-text-box" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    <Label text="%form.registrationClose" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                    <TextField fx:id="registrationCloseDateField" promptText="YYYY-MM-DD" styleClass="conference-edit-text-box" GridPane.columnIndex="3" GridPane.rowIndex="4" />
 
-                    <Label text="%form.capacity" GridPane.rowIndex="5"/>
-                    <TextField fx:id="conferenceCapacityField" promptText="%form.capacity" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-                    <Label text="%form.status" GridPane.columnIndex="2" GridPane.rowIndex="5"/>
-                    <ComboBox fx:id="conferenceStatusComboBox" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
+                    <Label text="%form.capacity" GridPane.rowIndex="5" />
+                    <TextField fx:id="conferenceCapacityField" promptText="%form.capacity" styleClass="conference-edit-text-box" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label text="%form.status" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                    <ComboBox fx:id="conferenceStatusComboBox" maxWidth="Infinity" styleClass="conference-edit-text-box" GridPane.columnIndex="3" GridPane.rowIndex="5" />
                 </children>
                 <columnConstraints>
-                    <ColumnConstraints percentWidth="15.0"/>
-                    <ColumnConstraints percentWidth="35.0"/>
-                    <ColumnConstraints percentWidth="15.0"/>
-                    <ColumnConstraints percentWidth="35.0"/>
+                    <ColumnConstraints percentWidth="15.0" />
+                    <ColumnConstraints percentWidth="35.0" />
+                    <ColumnConstraints percentWidth="15.0" />
+                    <ColumnConstraints percentWidth="35.0" />
                 </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
             </GridPane>
         </VBox>
     </center>
