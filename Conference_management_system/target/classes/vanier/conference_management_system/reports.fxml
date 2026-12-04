@@ -11,30 +11,33 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="1080.0" prefWidth="1920.0" styleClass="background"
-            stylesheets="@dashboard.css"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="vanier.conference_management_system.Controller">
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" styleClass="background" stylesheets="@dashboard.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vanier.conference_management_system.Controller">
     <left>
-        <fx:include source="side-bar.fxml"/>
+        <fx:include source="side-bar.fxml" />
     </left>
     <center>
         <VBox spacing="16.0" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="32.0" left="40.0" right="40.0" top="32.0"/>
+                <Insets bottom="32.0" left="40.0" right="40.0" top="32.0" />
             </padding>
-            <Label text="%reports.title" styleClass="title-label">
+            <Label styleClass="title-label" text="%reports.title">
                 <font>
-                    <Font name="System Bold" size="30.0"/>
+                    <Font name="System Bold" size="30.0" />
                 </font>
             </Label>
             <HBox alignment="CENTER_LEFT" spacing="12.0">
-                <ComboBox fx:id="reportTypeComboBox" prefWidth="420.0"/>
-                <TextField fx:id="reportIdField" promptText="%reports.idPrompt" prefWidth="180.0"/>
-                <Button text="%reports.generate" onAction="#onGenerateReportClick"/>
+                <ComboBox fx:id="reportTypeComboBox" prefWidth="420.0" styleClass="conference-report-combobox" />
+                <TextField fx:id="reportIdField" prefWidth="180.0" promptText="%reports.idPrompt" styleClass="conference-report-textfield">
+               <font>
+                  <Font size="20.0" />
+               </font></TextField>
+                <Button onAction="#onGenerateReportClick" styleClass="conference-report-control" text="%reports.generate">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
             </HBox>
-            <Label fx:id="reportMessageLabel" wrapText="true"/>
-            <TextArea fx:id="reportOutput" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="reportMessageLabel" wrapText="true" />
+            <TextArea fx:id="reportOutput" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
         </VBox>
     </center>
 </BorderPane>

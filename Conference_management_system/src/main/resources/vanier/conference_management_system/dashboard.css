@@ -32,7 +32,7 @@
     -fx-background-color: transparent;
 }
 
-.side-bar-button:hover,  .save-changes-button:hover, .join-conference-button:hover, .manage-conference-button:hover
+.side-bar-button:hover,  .save-changes-button:hover, .join-conference-button:hover, .manage-conference-button:hover, .conference-report-control:hover
 {
     -fx-background-color: #7c7c7c;
 }
@@ -79,6 +79,37 @@
 {
     -fx-background-color:  #1d1d53;
     -fx-text-fill: white;
+}
+
+/* reports.fxml */
+.conference-report-control
+{
+    -fx-background-color:  transparent;
+    -fx-text-fill: white;
+}
+
+.conference-report-textfield
+{
+    -fx-background-color:  #1d1d53;
+}
+
+.conference-report-combobox
+{
+    -fx-background-color:  #1d1d53;
+    -fx-text-fill: white;
+}
+
+.conference-report-combobox > .list-cell
+{
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+}
+
+.conference-report-combobox .list-view .list-cell
+{
+    -fx-background-color:  #26268c;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
 }
 
 /* Change language button */
