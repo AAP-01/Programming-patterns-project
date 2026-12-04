@@ -87,7 +87,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="idLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="idTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -104,7 +104,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="nameLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="nameTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -121,7 +121,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="capacityLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="capacityTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -138,7 +138,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="availableCapacityLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="availableCapacityTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -155,7 +155,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="dateLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="dateTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -172,7 +172,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField fx:id="locationLabel" styleClass="conference-edit-text-box">
+                              <TextField fx:id="locationTextField" styleClass="conference-edit-text-box">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -191,7 +191,7 @@
                               <Font name="System Bold" size="30.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="descriptionLabel" styleClass="conference-edit-text-box">
+                        <TextField fx:id="descriptionTextField" styleClass="conference-edit-text-box">
                            <VBox.margin>
                               <Insets right="50.0" />
                            </VBox.margin>
@@ -204,7 +204,7 @@
                               <Font name="System Bold" size="30.0" />
                            </font>
                         </Label>
-                        <TextArea fx:id="aboutLabel" prefHeight="366.0" prefWidth="715.0" style="-fx-background-color: #0d0d26;" styleClass="conference-edit-text-box" wrapText="true">
+                        <TextArea fx:id="aboutTextArea" prefHeight="366.0" prefWidth="715.0" style="-fx-background-color: #0d0d26;" styleClass="conference-edit-text-box" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="50.0" right="50.0" />
                            </VBox.margin>
