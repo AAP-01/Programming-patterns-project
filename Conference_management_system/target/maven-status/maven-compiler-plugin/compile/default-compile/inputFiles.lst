@@ -16,3 +16,7 @@ C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conferenc
 C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\model\RegistrationStatus.java
 C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\model\Role.java
 C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\model\User.java
+C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\service\AuthenticationService.java
+C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\service\CurrentSession.java
+C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\service\PasswordService.java
+C:\Users\Giuliano Di Fulvio\IdeaProjects\Programming-patterns-project1\Conference_management_system\src\main\java\vanier\conference_management_system\service\RegistrationService.java

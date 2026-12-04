@@ -1,4 +1,5 @@
 vanier\conference_management_system\model\Registration.class
+vanier\conference_management_system\service\CurrentSession.class
 vanier\conference_management_system\model\Conference.class
 vanier\conference_management_system\database\DataAccessException.class
 vanier\conference_management_system\model\Credential.class
@@ -11,8 +12,11 @@ vanier\conference_management_system\Controller.class
 vanier\conference_management_system\dao\CredentialDao.class
 vanier\conference_management_system\database\Database.class
 vanier\conference_management_system\I18n.class
+vanier\conference_management_system\service\PasswordService.class
 vanier\conference_management_system\Application.class
+vanier\conference_management_system\service\AuthenticationService.class
 vanier\conference_management_system\dao\RegistrationDao.class
 vanier\conference_management_system\model\ConferenceStatus.class
+vanier\conference_management_system\service\RegistrationService.class
 vanier\conference_management_system\model\Role.class
 vanier\conference_management_system\model\RegistrationStatus.class

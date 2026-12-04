@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.VBox?>
@@ -38,13 +39,13 @@
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
                </VBox.margin></TextField>
-            <TextField fx:id="passwordLogInFieldText" promptText="%common.password">
+            <PasswordField fx:id="passwordLogInFieldText" promptText="%common.password">
                <font>
                   <Font size="20.0" />
                </font>
                <VBox.margin>
                   <Insets bottom="20.0" left="50.0" right="50.0" />
-               </VBox.margin></TextField>
+               </VBox.margin></PasswordField>
             <Button fx:id="logInButton" mnemonicParsing="false" onAction="#onLogInButtonClick" text="%login.button">
                <font>
                   <Font size="20.0" />

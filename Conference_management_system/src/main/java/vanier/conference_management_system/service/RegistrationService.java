@@ -53,7 +53,10 @@ public class RegistrationService {
         Optional<Registration> existing =
                 registrationDao.findByConferenceAndUser(conferenceId, userId);
         if (existing.isPresent()) {
-            throw new IllegalStateException("You already have a registration for this conference.");
+            if (existing.get().getStatus() != RegistrationStatus.CANCELLED) {
+                throw new IllegalStateException("You already have a registration for this conference.");
+            }
+            registrationDao.delete(existing.get().getRegistrationId());
         }
         if (hasScheduleConflict(userId, conference)) {
             throw new IllegalStateException("This conference conflicts with another confirmed registration.");

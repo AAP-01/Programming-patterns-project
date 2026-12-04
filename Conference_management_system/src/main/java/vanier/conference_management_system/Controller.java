@@ -1,5 +1,6 @@
 package vanier.conference_management_system;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,7 +14,6 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import vanier.conference_management_system.dao.ConferenceDao;
 import vanier.conference_management_system.dao.RegistrationDao;
@@ -135,8 +135,8 @@ public class Controller
     private void configureTable(TableView<Conference> table, TableColumn<Conference, String> title,
                                 TableColumn<Conference, String> description) {
         if (table != null && title != null && description != null) {
-            title.setCellValueFactory(new PropertyValueFactory<>("title"));
-            description.setCellValueFactory(new PropertyValueFactory<>("description"));
+            title.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getTitle()));
+            description.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDescription()));
         }
     }
 
