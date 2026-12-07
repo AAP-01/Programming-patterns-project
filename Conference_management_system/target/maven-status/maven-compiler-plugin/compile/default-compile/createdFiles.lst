@@ -16,6 +16,7 @@ vanier\conference_management_system\service\ReportService.class
 vanier\conference_management_system\service\ReportService$ConferenceOverview.class
 vanier\conference_management_system\I18n.class
 vanier\conference_management_system\service\PasswordService.class
+vanier\conference_management_system\service\RegistrationService$ConferenceRegistration.class
 vanier\conference_management_system\Application.class
 vanier\conference_management_system\service\AuthenticationService.class
 vanier\conference_management_system\service\ConferenceManagementService.class

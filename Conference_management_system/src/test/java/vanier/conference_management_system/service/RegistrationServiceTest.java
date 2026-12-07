@@ -18,6 +18,7 @@ import vanier.conference_management_system.model.User;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -134,6 +135,39 @@ class RegistrationServiceTest {
     }
 
     @Test
+    void conferenceQueriesApplyAvailabilityAndRegistrationStatus() {
+        LocalDate today = LocalDate.now();
+        int availableId = createConference(today.plusDays(10), LocalTime.of(9, 0),
+                LocalTime.of(11, 0), 1);
+        int draftId = createConference(today.plusDays(10), LocalTime.of(12, 0),
+                LocalTime.of(14, 0), 1, ConferenceStatus.DRAFT,
+                today.minusDays(1), today.plusDays(1));
+        int outsideWindowId = createConference(today.plusDays(10), LocalTime.of(15, 0),
+                LocalTime.of(17, 0), 1, ConferenceStatus.OPEN,
+                today.plusDays(1), today.plusDays(2));
+        int firstUserId = createUser("query-first@example.com");
+        int waitingUserId = createUser("query-waiting@example.com");
+        registrationService.register(firstUserId, availableId);
+        registrationService.register(waitingUserId, availableId);
+
+        List<Conference> available = registrationService.findAvailableConferences(today);
+        List<RegistrationService.ConferenceRegistration> confirmed =
+                registrationService.findUserConferences(firstUserId, RegistrationStatus.CONFIRMED);
+        List<RegistrationService.ConferenceRegistration> waiting =
+                registrationService.findUserConferences(waitingUserId, RegistrationStatus.WAITLISTED);
+
+        assertTrue(available.stream().anyMatch(conference ->
+                conference.getConferenceId() == availableId));
+        assertFalse(available.stream().anyMatch(conference ->
+                conference.getConferenceId() == draftId || conference.getConferenceId() == outsideWindowId));
+        assertEquals(availableId, confirmed.get(0).conference().getConferenceId());
+        assertEquals(RegistrationStatus.CONFIRMED, confirmed.get(0).registration().getStatus());
+        assertEquals(availableId, waiting.get(0).conference().getConferenceId());
+        assertEquals(RegistrationStatus.WAITLISTED, waiting.get(0).registration().getStatus());
+        assertEquals(0, registrationService.availableCapacity(availableId, 1));
+    }
+
+    @Test
     void participantCanOnlyCancelTheirOwnRegistration() {
         int conferenceId = createConference(LocalDate.of(2030, 6, 1),
                 LocalTime.of(9, 0), LocalTime.of(11, 0), 2);
@@ -154,9 +188,15 @@ class RegistrationServiceTest {
 
     private int createConference(LocalDate date, LocalTime start, LocalTime end, int capacity) {
         LocalDate today = LocalDate.now();
+        return createConference(date, start, end, capacity, ConferenceStatus.OPEN,
+                today.minusDays(1), today.plusDays(1));
+    }
+
+    private int createConference(LocalDate date, LocalTime start, LocalTime end, int capacity,
+                                 ConferenceStatus status, LocalDate registrationOpen,
+                                 LocalDate registrationClose) {
         Conference conference = new Conference("Test Conference", "Test description", "Room 1",
-                date, start, date, end, today.minusDays(1), today.plusDays(1),
-                capacity, ConferenceStatus.OPEN);
+                date, start, date, end, registrationOpen, registrationClose, capacity, status);
         return conferenceDao.create(conference).getConferenceId();
     }
 }

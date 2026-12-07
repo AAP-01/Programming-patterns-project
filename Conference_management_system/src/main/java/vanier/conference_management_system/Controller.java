@@ -17,8 +17,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-import vanier.conference_management_system.dao.ConferenceDao;
-import vanier.conference_management_system.dao.RegistrationDao;
+import vanier.conference_management_system.database.DataAccessException;
 import vanier.conference_management_system.model.Conference;
 import vanier.conference_management_system.model.ConferenceStatus;
 import vanier.conference_management_system.model.Registration;
@@ -42,9 +41,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/** Connects FXML controls to application services and screen state. */
 public class Controller {
 
     @FXML private Label errorLabel;
@@ -58,6 +57,10 @@ public class Controller {
     @FXML private TextField emailSignUpFieldText;
     @FXML private PasswordField passwordSignUpFieldText;
     @FXML private Label messageLabel;
+    @FXML private TextField firstNameChangeProfileTextField;
+    @FXML private TextField lastNameChangeProfileTextField;
+    @FXML private TextField emailChangeProfileTextField;
+    @FXML private TextField ageChangeProfileTextField;
     @FXML private TableView<Conference> availableConferencesTableView;
     @FXML private TableColumn<Conference, String> availableTitleColumn;
     @FXML private TableColumn<Conference, String> availableDescriptionColumn;
@@ -104,8 +107,6 @@ public class Controller {
             new ConferenceManagementService();
     private final RegistrationService registrationService = new RegistrationService();
     private final ReportService reportService = new ReportService();
-    private final ConferenceDao conferenceDao = new ConferenceDao();
-    private final RegistrationDao registrationDao = new RegistrationDao();
     private final Map<Integer, Registration> registeredRows = new HashMap<>();
     private final Map<Integer, Registration> waitingRows = new HashMap<>();
     private static String currentPage = "log-in.fxml";
@@ -124,6 +125,19 @@ public class Controller {
         configureReportControls();
         clearConferenceDetails();
         configureConferenceSelection();
+        populateProfileForm();
+    }
+
+    private void populateProfileForm() {
+        if (firstNameChangeProfileTextField == null) {
+            return;
+        }
+        CurrentSession.getUser().ifPresent(user -> {
+            firstNameChangeProfileTextField.setText(user.getFirstName());
+            lastNameChangeProfileTextField.setText(user.getLastName());
+            emailChangeProfileTextField.setText(user.getEmail());
+            ageChangeProfileTextField.setText(Integer.toString(user.getAge()));
+        });
     }
 
     private void initializeLanguageSelector() {
@@ -206,7 +220,7 @@ public class Controller {
             return;
         }
         Locale chosenLocale = languageComboBox.getValue().equals("Français")
-                ? Locale.FRENCH : Locale.ENGLISH;
+                ? Locale.CANADA_FRENCH : Locale.CANADA;
         if (!chosenLocale.equals(I18n.getLocale())) {
             I18n.setLocale(chosenLocale);
             showScreen(event, currentPage);
@@ -226,14 +240,13 @@ public class Controller {
     }
 
     private void loadAvailableConferences() {
-        LocalDate today = LocalDate.now();
-        List<Conference> available = conferenceDao.findAll().stream()
-                .filter(conference -> conference.getStatus() == ConferenceStatus.OPEN
-                        || conference.getStatus() == ConferenceStatus.FULL)
-                .filter(conference -> !today.isBefore(conference.getRegistrationOpenDate())
-                        && !today.isAfter(conference.getRegistrationCloseDate()))
-                .toList();
-        availableConferencesTableView.setItems(FXCollections.observableArrayList(available));
+        try {
+            availableConferencesTableView.setItems(FXCollections.observableArrayList(
+                    registrationService.findAvailableConferences(LocalDate.now())));
+        } catch (DataAccessException e) {
+            availableConferencesTableView.setItems(FXCollections.observableArrayList());
+            setMessage(I18n.get("error.database"));
+        }
     }
 
     private void loadUserConferences(RegistrationStatus status, TableView<Conference> table,
@@ -244,18 +257,21 @@ public class Controller {
             rows.clear();
             return;
         }
-        List<Registration> registrations = registrationDao.findByUser(signedInUser.get().getUserId())
-                .stream().filter(registration -> registration.getStatus() == status).toList();
-        Map<Integer, Registration> registrationsByConference = registrations.stream()
-                .collect(Collectors.toMap(Registration::getConferenceId, Function.identity()));
-        List<Conference> conferences = registrations.stream()
-                .map(registration -> conferenceDao.findById(registration.getConferenceId()))
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .toList();
-        rows.clear();
-        rows.putAll(registrationsByConference);
-        table.setItems(FXCollections.observableArrayList(conferences));
+        try {
+            List<RegistrationService.ConferenceRegistration> registrations =
+                    registrationService.findUserConferences(signedInUser.get().getUserId(), status);
+            rows.clear();
+            rows.putAll(registrations.stream().collect(Collectors.toMap(
+                    row -> row.conference().getConferenceId(),
+                    RegistrationService.ConferenceRegistration::registration)));
+            table.setItems(FXCollections.observableArrayList(registrations.stream()
+                    .map(RegistrationService.ConferenceRegistration::conference)
+                    .toList()));
+        } catch (DataAccessException e) {
+            rows.clear();
+            table.setItems(FXCollections.observableArrayList());
+            setMessage(I18n.get("error.database"));
+        }
     }
 
     private Registration registrationFor(Conference conference, Map<Integer, Registration> registrations) {
@@ -276,9 +292,13 @@ public class Controller {
             capacityLabel.setText(I18n.get("conf.capacity", conference.getCapacity()));
         }
         if (availableCapacityLabel != null) {
-            int remaining = Math.max(0, conference.getCapacity()
-                    - registrationDao.countConfirmed(conference.getConferenceId()));
-            availableCapacityLabel.setText(I18n.get("conf.available", remaining));
+            try {
+                int remaining = registrationService.availableCapacity(
+                        conference.getConferenceId(), conference.getCapacity());
+                availableCapacityLabel.setText(I18n.get("conf.available", remaining));
+            } catch (DataAccessException e) {
+                availableCapacityLabel.setText(I18n.get("error.database"));
+            }
         }
         if (startDateLabel != null) {
             startDateLabel.setText(I18n.get("conf.start", dateTimeFormat.format(
@@ -344,6 +364,8 @@ public class Controller {
             loadAvailableConferences();
         } catch (IllegalArgumentException | IllegalStateException e) {
             setMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            setMessage(I18n.get("error.database"));
         }
     }
 
@@ -375,6 +397,8 @@ public class Controller {
                     : I18n.get("participant.cancelled"));
         } catch (IllegalArgumentException | IllegalStateException e) {
             setMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            setMessage(I18n.get("error.database"));
         }
     }
 
@@ -388,10 +412,13 @@ public class Controller {
     protected void onCreateConferenceClick(ActionEvent event) {
         try {
             conferenceManagementService.create(CurrentSession.requireUser(), readConferenceForm(0));
-            loadAdminConferences();
-            setManageMessage(I18n.get("reports.created"));
+            if (loadAdminConferences()) {
+                setManageMessage(I18n.get("reports.created"));
+            }
         } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
             setManageMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            setManageMessage(I18n.get("error.database"));
         }
     }
 
@@ -405,10 +432,13 @@ public class Controller {
         try {
             conferenceManagementService.update(CurrentSession.requireUser(),
                     readConferenceForm(selected.getConferenceId()));
-            loadAdminConferences();
-            setManageMessage(I18n.get("reports.updated"));
+            if (loadAdminConferences()) {
+                setManageMessage(I18n.get("reports.updated"));
+            }
         } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
             setManageMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            setManageMessage(I18n.get("error.database"));
         }
     }
 
@@ -421,17 +451,28 @@ public class Controller {
         }
         try {
             conferenceManagementService.delete(CurrentSession.requireUser(), selected.getConferenceId());
-            loadAdminConferences();
+            boolean loaded = loadAdminConferences();
             clearConferenceForm();
-            setManageMessage(I18n.get("reports.deleted"));
+            if (loaded) {
+                setManageMessage(I18n.get("reports.deleted"));
+            }
         } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
             setManageMessage(e.getMessage());
+        } catch (DataAccessException e) {
+            setManageMessage(I18n.get("error.database"));
         }
     }
 
-    private void loadAdminConferences() {
-        adminConferencesTableView.setItems(FXCollections.observableArrayList(
-                conferenceManagementService.findAll(CurrentSession.requireUser())));
+    private boolean loadAdminConferences() {
+        try {
+            adminConferencesTableView.setItems(FXCollections.observableArrayList(
+                    conferenceManagementService.findAll(CurrentSession.requireUser())));
+            return true;
+        } catch (DataAccessException e) {
+            adminConferencesTableView.setItems(FXCollections.observableArrayList());
+            setManageMessage(I18n.get("error.database"));
+            return false;
+        }
     }
 
     private void populateConferenceForm(Conference conference) {
@@ -515,21 +556,11 @@ public class Controller {
             reportMessageLabel.setText("");
         } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
             reportOutput.clear();
-            reportMessageLabel.setText(localizedReportError(e));
+            reportMessageLabel.setText(e.getMessage());
+        } catch (DataAccessException e) {
+            reportOutput.clear();
+            reportMessageLabel.setText(I18n.get("error.database"));
         }
-    }
-
-    private String localizedReportError(RuntimeException error) {
-        if (error instanceof SecurityException) {
-            return I18n.get("reports.accessDenied");
-        }
-        if (error.getMessage() != null && error.getMessage().contains("Conference does not exist")) {
-            return I18n.get("reports.noConference");
-        }
-        if (error.getMessage() != null && error.getMessage().contains("Participant does not exist")) {
-            return I18n.get("reports.noParticipant");
-        }
-        return error.getMessage();
     }
 
     private int readReportId() {
@@ -609,6 +640,9 @@ public class Controller {
         } catch (IllegalArgumentException e) {
             errorLabel.setText(e.getMessage());
             errorLabel.setVisible(true);
+        } catch (DataAccessException e) {
+            errorLabel.setText(I18n.get("error.database"));
+            errorLabel.setVisible(true);
         }
     }
 
@@ -632,6 +666,9 @@ public class Controller {
         } catch (IllegalArgumentException e) {
             errorLabel.setText(e instanceof NumberFormatException
                     ? I18n.get("signup.invalidAge") : e.getMessage());
+            errorLabel.setVisible(true);
+        } catch (DataAccessException e) {
+            errorLabel.setText(I18n.get("error.database"));
             errorLabel.setVisible(true);
         }
     }
@@ -672,6 +709,22 @@ public class Controller {
 
     @FXML
     protected void onSaveChangesButtonClick(ActionEvent event) {
+        try {
+            int age = Integer.parseInt(ageChangeProfileTextField.getText().trim());
+            User updated = authenticationService.updateProfile(CurrentSession.requireUser(),
+                    firstNameChangeProfileTextField.getText(),
+                    lastNameChangeProfileTextField.getText(),
+                    emailChangeProfileTextField.getText(),
+                    age);
+            CurrentSession.signIn(updated);
+            populateProfileForm();
+            setMessage(I18n.get("profile.saved"));
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            setMessage(e instanceof NumberFormatException
+                    ? I18n.get("signup.invalidAge") : e.getMessage());
+        } catch (DataAccessException e) {
+            setMessage(I18n.get("error.database"));
+        }
     }
 
     private void showScreen(ActionEvent event, String resource) throws IOException {

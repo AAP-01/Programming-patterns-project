@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.IntPredicate;
 
+/** Reads and writes registrations, including transactional waitlist updates. */
 public class RegistrationDao {
 
     private static final String COLUMNS = "registration_id, conference_id, user_id, status, waiting_position, registered_at";

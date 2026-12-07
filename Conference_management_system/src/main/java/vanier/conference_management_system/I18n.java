@@ -7,10 +7,11 @@ import java.time.format.FormatStyle;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+/** Provides the current locale and translated application messages. */
 public final class I18n {
     private static final String BUNDLE_NAME = "vanier.conference_management_system.i18n.messages";
 
-    private static Locale locale = Locale.ENGLISH;
+    private static Locale locale = Locale.CANADA;
     private static ResourceBundle bundle = ResourceBundle.getBundle(BUNDLE_NAME, locale);
 
     private I18n() {}

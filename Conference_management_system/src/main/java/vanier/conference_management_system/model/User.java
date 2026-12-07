@@ -1,5 +1,6 @@
 package vanier.conference_management_system.model;
 
+/** Holds account and profile information for an application user. */
 public class User {
 
     private int userId;

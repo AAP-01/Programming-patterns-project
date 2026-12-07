@@ -1,5 +1,6 @@
 package vanier.conference_management_system.model;
 
+/** Holds a user's registration status and optional waitlist position. */
 public class Registration {
 
     private int registrationId;

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vanier.conference_management_system.service.RegistrationServiceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.080 s -- in vanier.conference_management_system.service.RegistrationServiceTest

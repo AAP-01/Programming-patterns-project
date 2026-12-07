@@ -3,6 +3,7 @@ package vanier.conference_management_system.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/** Holds conference details and registration settings. */
 public class Conference {
 
     private int conferenceId;

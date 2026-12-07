@@ -4,6 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import vanier.conference_management_system.I18n;
 import vanier.conference_management_system.dao.CredentialDao;
 import vanier.conference_management_system.dao.UserDao;
 import vanier.conference_management_system.database.Database;
@@ -14,6 +15,7 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,6 +40,7 @@ class AuthenticationServiceTest {
     @AfterEach
     void tearDown() {
         Database.resetUrl();
+        I18n.setLocale(Locale.ENGLISH);
     }
 
     @Test
@@ -51,6 +54,16 @@ class AuthenticationServiceTest {
     void rejectsIncorrectPassword() {
         assertThrows(IllegalArgumentException.class,
                 () -> authenticationService.signIn("admin@conference.local", "wrong-password"));
+    }
+
+    @Test
+    void validationMessageUsesSelectedLanguage() {
+        I18n.setLocale(Locale.FRENCH);
+
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> authenticationService.signIn("", ""));
+
+        assertEquals("Entrez votre courriel et votre mot de passe.", error.getMessage());
     }
 
     @Test
@@ -69,6 +82,32 @@ class AuthenticationServiceTest {
     void rejectsDuplicateEmail() {
         assertThrows(IllegalArgumentException.class, () -> authenticationService.createParticipant(
                 "Another", "User", "CREDO.DOTSE@example.com", 20, "password123"));
+    }
+
+    @Test
+    void participantCanUpdateOwnProfile() {
+        User credo = userDao.findByEmail("credo.dotse@example.com").orElseThrow();
+
+        authenticationService.updateProfile(credo, "Kodjo", "Dotse", "KODJO@example.com", 23);
+
+        User stored = userDao.findById(credo.getUserId()).orElseThrow();
+        assertEquals("Kodjo", stored.getFirstName());
+        assertEquals("kodjo@example.com", stored.getEmail());
+        assertEquals(23, stored.getAge());
+        assertEquals(Role.PARTICIPANT, stored.getRole());
+        assertEquals(credo.getUserId(), authenticationService.signIn("kodjo@example.com", "demoPassword1").getUserId());
+    }
+
+    @Test
+    void profileUpdateRejectsAnotherUsersEmailAndInvalidAge() {
+        User credo = userDao.findByEmail("credo.dotse@example.com").orElseThrow();
+
+        assertThrows(IllegalArgumentException.class, () -> authenticationService.updateProfile(
+                credo, "Credo", "Dotse", "john.castroverde@example.com", 22));
+        assertThrows(IllegalArgumentException.class, () -> authenticationService.updateProfile(
+                credo, "Credo", "Dotse", "credo.dotse@example.com", 0));
+        assertDoesNotThrow(() -> authenticationService.updateProfile(
+                credo, "Credo", "Dotse", "credo.dotse@example.com", 22));
     }
 
     @Test

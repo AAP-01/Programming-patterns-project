@@ -1,5 +1,6 @@
 package vanier.conference_management_system.service;
 
+import vanier.conference_management_system.I18n;
 import vanier.conference_management_system.dao.ConferenceDao;
 import vanier.conference_management_system.dao.RegistrationDao;
 import vanier.conference_management_system.dao.UserDao;
@@ -59,9 +60,9 @@ public class ReportService {
     public List<ParticipantRegistration> participantRegistrations(User actor, int userId) {
         requireAdministrator(actor);
         User user = userDao.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Participant does not exist."));
+                .orElseThrow(() -> new IllegalArgumentException(I18n.get("reports.noParticipant")));
         if (user.getRole() != Role.PARTICIPANT) {
-            throw new IllegalArgumentException("The selected user is not a participant.");
+            throw new IllegalArgumentException(I18n.get("reports.notParticipant"));
         }
         return registrationDao.findByUser(userId).stream()
                 .filter(registration -> registration.getStatus() != RegistrationStatus.CANCELLED)
@@ -106,29 +107,32 @@ public class ReportService {
 
     private ParticipantRegistration toParticipantRegistration(Registration registration) {
         User user = userDao.findById(registration.getUserId())
-                .orElseThrow(() -> new IllegalStateException("Registration has no participant account."));
+                .orElseThrow(() -> new IllegalStateException(I18n.get("reports.invalidRegistration")));
         Conference conference = requireConference(registration.getConferenceId());
         return new ParticipantRegistration(registration, user, conference);
     }
 
     private Conference requireConference(int conferenceId) {
         Optional<Conference> conference = conferenceDao.findById(conferenceId);
-        return conference.orElseThrow(() -> new IllegalArgumentException("Conference does not exist."));
+        return conference.orElseThrow(() -> new IllegalArgumentException(I18n.get("reports.noConference")));
     }
 
     private void requireAdministrator(User actor) {
         if (actor == null || actor.getRole() != Role.ADMIN) {
-            throw new SecurityException("Administrator access is required.");
+            throw new SecurityException(I18n.get("reports.accessDenied"));
         }
     }
 
+    /** Summary counts for one conference. */
     public record ConferenceOverview(Conference conference, long confirmed, long waiting) {
     }
 
+    /** A registration joined with its participant and conference details. */
     public record ParticipantRegistration(Registration registration, User participant,
                                           Conference conference) {
     }
 
+    /** Confirmed registration count and percentage of capacity used. */
     public record Occupancy(Conference conference, int confirmed, double percentage) {
     }
 }

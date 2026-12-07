@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/** Stores password-hash credentials associated with user accounts. */
 public class CredentialDao {
 
     private static final Logger LOGGER = Logger.getLogger(CredentialDao.class.getName());

@@ -1,5 +1,6 @@
 package vanier.conference_management_system.model;
 
+/** Holds a user's login name and stored password hash. */
 public class Credential {
 
     private int userId;

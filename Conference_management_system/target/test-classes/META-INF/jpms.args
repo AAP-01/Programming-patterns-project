@@ -1,0 +1,4 @@
+--patch-module
+vanier.conference_management_system=_
+--add-reads
+vanier.conference_management_system=ALL-UNNAMED

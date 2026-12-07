@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/** Reads and writes participant and administrator accounts. */
 public class UserDao {
 
     private static final Logger LOGGER = Logger.getLogger(UserDao.class.getName());

@@ -7,6 +7,7 @@ import vanier.conference_management_system.database.Database;
 
 import java.io.IOException;
 
+/** Starts the desktop app and loads its initial sign-in screen. */
 public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {

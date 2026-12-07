@@ -1,25 +1,6 @@
-@ -1,18 +1,81 @@
-# Programming-patterns-project
-End of semester project for Programming Patterns
-
-## For the devs
-Where to put your stuff:
-- **Conference_management_system**: the IntelliJ program (vanier.conference_management_system.database goes in here)
-- **Database designs**: schemes and SQL files
-- **Conference Management System.docx**: the project description
-- **Final_Project_Instructions_and_Deliverables_Management_System.docx**: the instructions for the deliverables
-- **Conference_Management_System.pdf**: shows everything that has to be in the program
-- **Program sketches**: sketches of JavaFX scenes in the program
-- **src/main/java/resources**: .resources files
-- **src/main/java/resources/vanier.conference_management_system**: .fxml files
-
-Do not touch the target directory and pom.xml unless you have to (let the others know before or leave a comment explaining)
-
-## For the teacher/user
-yadayada insert text later
 # ConCentral - Conference Management System
 
-This project is a JavaFX app for managing conferences. Participants can sign up, browse conferences, register or join a waitlist, and cancel a registration. Admins can add, edit, and delete conferences, and view reports.
+This project is a JavaFX app for managing conferences. Participants can sign up, browse conferences, register or join a waitlist, cancel a registration, and edit their profile. Admins can add, edit, and delete conferences, and view reports.
 
 ## Requirements
 
@@ -66,18 +47,13 @@ For a new database, use the seeded admin account:
 
 Sign in with the email address, not the username. If you've already run the app before, your database may have different accounts.
 
-## Pre-Defined Users Created
-**Credo**
-- Email: `credo.dotse@example.com`
-- Password: `credo123`
+A new database also has three sample participants:
 
-**John**
-- Email: `john.castroverde@example.com`
-- Password: `john1234`
-
-**Giuliano**
-- Email: `giuliano.difulvio@example.com`
-- Password: `giuliano123`
+| Email | Password |
+|---|---|
+| `credo.dotse@example.com` | `demoPassword1` |
+| `john.castroverde@example.com` | `demoPassword2` |
+| `giuliano.difulvio@example.com` | `demoPassword3` |
 
 ## Database and reset
 
@@ -99,7 +75,7 @@ If `conference.db.backup` already exists, use a different name. The backup has y
 
 ## Languages
 
-The app supports English and French. Use the language selector to switch between them.
+The app supports English (Canada) and French (Canada). Use the language selector at the bottom of the sidebar, or on the sign-in screen, to switch while the app is running. You stay signed in, and dates and numbers follow the selected language.
 
 ## Conference visibility
 

@@ -14,6 +14,7 @@ import java.util.logging.Logger;
 import vanier.conference_management_system.service.PasswordService;
 
 
+/** Creates SQLite connections and initializes or upgrades the local database. */
 public final class Database {
 
     private static final Logger LOGGER = Logger.getLogger(Database.class.getName());

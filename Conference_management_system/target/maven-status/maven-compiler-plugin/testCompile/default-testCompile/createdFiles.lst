@@ -1,0 +1,8 @@
+vanier\conference_management_system\dao\RegistrationDaoTest.class
+vanier\conference_management_system\I18nTest.class
+vanier\conference_management_system\service\RegistrationServiceTest.class
+vanier\conference_management_system\service\AuthenticationServiceTest.class
+vanier\conference_management_system\dao\ConferenceDaoTest.class
+vanier\conference_management_system\service\ConferenceManagementServiceTest.class
+vanier\conference_management_system\service\ReportServiceTest.class
+vanier\conference_management_system\dao\UserDaoTest.class

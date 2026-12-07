@@ -1,5 +1,6 @@
 package vanier.conference_management_system.service;
 
+import vanier.conference_management_system.I18n;
 import vanier.conference_management_system.model.User;
 
 import java.util.Optional;
@@ -21,7 +22,7 @@ public final class CurrentSession {
     }
 
     public static User requireUser() {
-        return getUser().orElseThrow(() -> new IllegalStateException("Sign in is required."));
+        return getUser().orElseThrow(() -> new IllegalStateException(I18n.get("auth.signInRequired")));
     }
 
     public static void signOut() {

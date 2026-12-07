@@ -1,5 +1,6 @@
 package vanier.conference_management_system.service;
 
+import vanier.conference_management_system.I18n;
 import vanier.conference_management_system.dao.ConferenceDao;
 import vanier.conference_management_system.model.Conference;
 import vanier.conference_management_system.model.Role;
@@ -35,29 +36,37 @@ public class ConferenceManagementService {
     public boolean update(User actor, Conference conference) {
         requireAdministrator(actor);
         validate(conference);
-        if (!conferenceDao.updateSafely(conference)) {
-            throw new IllegalArgumentException("Conference does not exist.");
+        try {
+            if (!conferenceDao.updateSafely(conference)) {
+                throw new IllegalArgumentException(I18n.get("conference.notFound"));
+            }
+        } catch (IllegalStateException e) {
+            throw new IllegalStateException(I18n.get("reports.noCapacityReduction"), e);
         }
         return true;
     }
 
     public boolean delete(User actor, int conferenceId) {
         requireAdministrator(actor);
-        if (!conferenceDao.deleteIfNoActiveRegistrations(conferenceId)) {
-            throw new IllegalArgumentException("Conference does not exist.");
+        try {
+            if (!conferenceDao.deleteIfNoActiveRegistrations(conferenceId)) {
+                throw new IllegalArgumentException(I18n.get("conference.notFound"));
+            }
+        } catch (IllegalStateException e) {
+            throw new IllegalStateException(I18n.get("reports.cannotDelete"), e);
         }
         return true;
     }
 
     private void validate(Conference conference) {
         if (conference == null) {
-            throw new IllegalArgumentException("Conference details are required.");
+            throw new IllegalArgumentException(I18n.get("conference.detailsRequired"));
         }
         if (conference.getTitle() == null || conference.getTitle().isBlank()) {
-            throw new IllegalArgumentException("Enter a conference name.");
+            throw new IllegalArgumentException(I18n.get("conference.nameRequired"));
         }
         if (conference.getDescription() == null || conference.getDescription().isBlank()) {
-            throw new IllegalArgumentException("Enter a conference description.");
+            throw new IllegalArgumentException(I18n.get("conference.descriptionRequired"));
         }
         if (conference.getVenue() == null) {
             conference.setVenue("");
@@ -66,21 +75,21 @@ public class ConferenceManagementService {
                 || conference.getEndDate() == null || conference.getEndTime() == null
                 || conference.getRegistrationOpenDate() == null
                 || conference.getRegistrationCloseDate() == null) {
-            throw new IllegalArgumentException("Enter all required dates and times.");
+            throw new IllegalArgumentException(I18n.get("conference.datesRequired"));
         }
         LocalDateTime start = LocalDateTime.of(conference.getStartDate(), conference.getStartTime());
         LocalDateTime end = LocalDateTime.of(conference.getEndDate(), conference.getEndTime());
         if (!end.isAfter(start)) {
-            throw new IllegalArgumentException("Conference end must be after its start.");
+            throw new IllegalArgumentException(I18n.get("conference.endAfterStart"));
         }
         if (conference.getRegistrationOpenDate().isAfter(conference.getRegistrationCloseDate())) {
-            throw new IllegalArgumentException("Registration opening date must be on or before its closing date.");
+            throw new IllegalArgumentException(I18n.get("conference.registrationDateOrder"));
         }
         if (conference.getCapacity() <= 0) {
-            throw new IllegalArgumentException("Capacity must be greater than zero.");
+            throw new IllegalArgumentException(I18n.get("conference.capacityPositive"));
         }
         if (conference.getStatus() == null) {
-            throw new IllegalArgumentException("Choose a conference status.");
+            throw new IllegalArgumentException(I18n.get("conference.statusRequired"));
         }
         conference.setTitle(conference.getTitle().trim());
         conference.setDescription(conference.getDescription().trim());
@@ -89,7 +98,7 @@ public class ConferenceManagementService {
 
     private void requireAdministrator(User actor) {
         if (actor == null || actor.getRole() != Role.ADMIN) {
-            throw new SecurityException("Administrator access is required.");
+            throw new SecurityException(I18n.get("reports.accessDenied"));
         }
     }
 }

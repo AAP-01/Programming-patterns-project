@@ -17,6 +17,7 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/** Reads and writes conference records in SQLite. */
 public class ConferenceDao {
 
     private static final Logger LOGGER = Logger.getLogger(ConferenceDao.class.getName());
